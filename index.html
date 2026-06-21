@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Aayusha</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial,sans-serif;
+        }
+        body{
+            height:100vh;
+        background: linear-gradient(135deg,#ff6b81,#ff9f43);
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    overflow:hidden;
+    text-align:center;
+}
+.card{
+    width:90%;
+    max-width: 400px;
+    background:rgba(255,255,255,0.15);
+    padding:30px 20px;
+    border: radius 25px;
+    color:white;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+h1{
+    font-size:2 rem;
+    margin: bottom 10px;
+}
+h2{
+    margin: bottom 15px;
+}
+p{
+    margin: bottom 25px;
+    line-height:1.5;
+}
+button{
+    border:none;
+    padding: 14px 30px;
+    font: size 18px;
+    border-radius: 30px;
+    cursor:pointer;
+}
+#yes{
+    background:white;
+    color:#ff3366;
+}
+#result{
+    margin: top 20px;
+    font-size:1.2rem;
+    font-weight:bold;
+}
+.heart{
+    position:absolute;
+    color:red;
+    animation:rise 5s linear infinite;
+}
+@keyframes rise{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translate(-1oopx);
+        opacity:0;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Will you be mine?</h1>
+        <h2>Aayusha</h2>
+        <p>Every moment with you fells special.
+            You make my world brighter and happier.
+        </p>
+        <button id="yes">Yes</button>
+        <div id="result"></div>
+        </div>
+<script>
+    document.getElementById("yes").onclick=function(){
+        document.querySelector(".card").innerHTML="<h1>Yayy!</h1><h2>Thank you Aayusha</h2><p>You just made myb day special!</p>";
+
+    };
+    function createheart(){
+        const heart=document.createElement("div");
+        heart.classlist.add("heart");
+        heart.innerHTML="&#10084";
+        heart.style.left=Math.random() * 100 + "vw";
+        document.body.appendChild(heart);
+        setTimeout(()=>{ heart.remove(); }, 5000);
+    }
+    setInterval(createheart,300);
+</script>
+</body>
+</html>
